@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Painel Freelancer{% endblock %}
+{% block body %}
+{% include "dashboard/_shell_start.html" %}
+<h1 class="h3 mb-1">Olá, {{ user.first_name }}</h1>
+<p class="text-muted mb-3">Encontre freelas e candidate-se pelo WhatsApp.</p>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-6"><div class="panel-card"><div class="text-muted">Projetos abertos</div><div class="display h2 mb-0">{{ open_jobs }}</div></div></div>
+  <div class="col-6 col-md-6"><div class="panel-card"><div class="text-muted">Seu perfil</div><div class="mt-2"><a class="btn btn-soft btn-sm" href="{% url 'accounts:profile' %}">Editar perfil</a></div></div></div>
+</div>
+<div class="panel-card">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+    <h2 class="h5 mb-0">Começar</h2>
+    <a class="btn btn-accent" href="{% url 'jobs:list' %}">Ver freelas</a>
+  </div>
+  <p class="text-muted mb-0">Abra um projeto, leia a descrição e toque em <strong>Candidatar</strong> para falar com o contratante no Zap.</p>
+</div>
+{% include "dashboard/_shell_end.html" %}
+{% endblock %}

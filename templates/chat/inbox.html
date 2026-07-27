@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Chat — FreelaPro{% endblock %}
+{% block body %}
+{% include "dashboard/_shell_start.html" %}
+<h1 class="h3 mb-3">Chat</h1>
+<div class="chat-layout">
+  <div class="chat-list">
+    {% for item in items %}
+      <a href="{% url 'chat:room' item.conv.pk %}">
+        <strong>{{ item.other.first_name|default:item.other.email }}</strong>
+        <div class="small text-muted text-truncate">{{ item.last.content|default:"Sem mensagens"|truncatechars:40 }}</div>
+      </a>
+    {% empty %}
+      <p class="p-3 text-muted">Nenhuma conversa.</p>
+    {% endfor %}
+  </div>
+  <div class="d-flex align-items-center justify-content-center text-muted p-4">
+    Selecione uma conversa
+  </div>
+</div>
+{% include "dashboard/_shell_end.html" %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Pagamento{% endblock %}
+{% block body %}
+<div class="container section text-center">
+  {% if waiting_webhook %}
+    <h1>Quase lá!</h1>
+    <p>Se o pagamento foi aprovado, sua conta será liberada em instantes (webhook do Mercado Pago).</p>
+    <p class="text-muted">Use o mesmo e-mail da conta FreelaPro no pagamento.</p>
+    <a class="btn btn-accent" href="{% url 'dashboard:home' %}">Tentar acessar o painel</a>
+    <a class="btn btn-ghost ms-2" href="{% url 'payments:checkout' %}">Pagar novamente</a>
+  {% else %}
+    <h1>Pagamento aprovado!</h1>
+    <p>Sua assinatura está ativa. Bem-vindo ao FreelaPro.</p>
+    <a class="btn btn-accent" href="{% url 'dashboard:home' %}">Ir ao painel</a>
+  {% endif %}
+</div>
+{% endblock %}

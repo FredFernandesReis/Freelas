@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}Entrar — FreelaPro{% endblock %}
+{% block body %}
+<div class="container">
+  <div class="form-auth">
+    <h1>Entrar</h1>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form|crispy }}
+      <button type="submit" class="btn btn-accent w-100 mt-2">Entrar</button>
+    </form>
+    <p class="mt-3 mb-1 text-center"><a href="{% url 'accounts:password_reset' %}">Esqueci a senha</a></p>
+    <p class="mb-0 text-center">Não tem conta? <a href="{% url 'accounts:register' %}">Criar conta</a></p>
+  </div>
+</div>
+{% endblock %}

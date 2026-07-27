@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block title %}FreelaPro — Marketplace de serviços freelancer{% endblock %}
+{% block body %}
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <p class="brand-mark">Freela<em>Pro</em></p>
+      <p class="lede">Marketplace de freelas em Belo Horizonte. Contrate por diária ou ofereça seu serviço. Sem emprego CLT — só freela.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-accent" href="{% url 'accounts:register' %}?role=freelancer">Sou Freelancer</a>
+        <a class="btn btn-ghost" href="{% url 'accounts:register' %}?role=contratante">Quero Contratar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-purpose">
+  <div class="container">
+    <div class="purpose-grid">
+      <div>
+        <p class="eyebrow">O que é o FreelaPro</p>
+        <h2 class="section-title">Feito para serviços sob demanda</h2>
+        <p class="lead-soft">
+          O FreelaPro conecta quem precisa de um serviço em <strong>Belo Horizonte</strong>
+          com freelancers da cidade. Você publica o serviço com a <strong>diária</strong>,
+          o profissional se candidata pelo WhatsApp e o trabalho acontece.
+          Não é portal de emprego: aqui é freela.
+        </p>
+      </div>
+      <ul class="purpose-list">
+        <li><i class="bi bi-check-circle-fill"></i> Foco em Belo Horizonte / MG</li>
+        <li><i class="bi bi-check-circle-fill"></i> Valor por diária</li>
+        <li><i class="bi bi-check-circle-fill"></i> Contato direto no WhatsApp</li>
+        <li><i class="bi bi-x-circle"></i> Não é vaga CLT nem concurso</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <h2 class="section-title">Para quem é</h2>
+    <p class="section-sub">Dois lados, um objetivo: fechar serviços com agilidade.</p>
+    <div class="audience-grid">
+      <article class="audience-card">
+        <div class="audience-icon"><i class="bi bi-person-workspace"></i></div>
+        <h3>Freelancer</h3>
+        <p>Mostre seu portfólio, skill e disponibilidade. Candidate-se a projetos que combinam com você e negocie no chat.</p>
+        <ul>
+          <li>Perfil com GitHub, LinkedIn e WhatsApp</li>
+          <li>Busca e favoritos de projetos</li>
+          <li>Histórico de propostas</li>
+        </ul>
+        <a class="btn btn-accent" href="{% url 'accounts:register' %}?role=freelancer">Criar conta freelancer</a>
+      </article>
+      <article class="audience-card alt">
+        <div class="audience-icon"><i class="bi bi-briefcase"></i></div>
+        <h3>Contratante</h3>
+        <p>Publique a demanda do serviço, receba freelancers interessados e escolha quem executa o trabalho.</p>
+        <ul>
+          <li>Publicar e gerenciar projetos</li>
+          <li>Ver candidatos e abrir chat</li>
+          <li>Painel com estatísticas</li>
+        </ul>
+        <a class="btn btn-ghost" href="{% url 'accounts:register' %}?role=contratante">Criar conta contratante</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-muted">
+  <div class="container">
+    <h2 class="section-title">A comunidade</h2>
+    <p class="section-sub">Números reais da plataforma.</p>
+    <div class="stats-row">
+      <div class="stat-item">
+        <span class="stat-num" data-count="{{ stats.freelancers }}">0</span>
+        <span class="stat-label">Freelancers</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-count="{{ stats.contratantes }}">0</span>
+        <span class="stat-label">Contratantes</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-count="{{ stats.jobs }}">0</span>
+        <span class="stat-label">Projetos abertos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Como funciona</h2>
+    <p class="section-sub">Do cadastro ao fechamento do freela, em três passos.</p>
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-num">01</div>
+        <h3>Crie sua conta</h3>
+        <p>Escolha freelancer ou contratante. Leva poucos minutos.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">02</div>
+        <h3>Ative com PIX</h3>
+        <p>Assinatura de R$ {{ price|floatformat:2 }}/mês. Envie o comprovante no WhatsApp.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">03</div>
+        <h3>Publique ou aceite freelas</h3>
+        <p>Projetos, propostas, chat em tempo real — e o serviço fechado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-muted">
+  <div class="container">
+    <h2 class="section-title">Serviços que cabem aqui</h2>
+    <p class="section-sub">Exemplos do tipo de freela que circula na plataforma.</p>
+    <div class="service-chips">
+      <span>Sites e landing pages</span>
+      <span>Design e identidade</span>
+      <span>Social media</span>
+      <span>Vídeo e edição</span>
+      <span>Apps e automações</span>
+      <span>Copy e conteúdo</span>
+      <span>Dados e planilhas</span>
+      <span>Suporte técnico</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:720px;">
+    <h2 class="section-title">Perguntas frequentes</h2>
+    <details class="faq-item" open>
+      <summary>Isso é um site de emprego?</summary>
+      <p>Não. O FreelaPro é um marketplace de <strong>serviços freelancer</strong> — projetos e demandas pontuais, não vagas CLT.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Quanto custa?</summary>
+      <p>Plano único de R$ {{ price|floatformat:2 }}/mês para freelancers e contratantes.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Como pago?</summary>
+      <p>Somente PIX. Depois envie o comprovante no WhatsApp para liberarmos o acesso.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Como fecho o serviço?</summary>
+      <p>O contratante publica o projeto, o freelancer se candidata, vocês conversam no chat e alinham prazo, valor e entrega.</p>
+    </details>
+    <p class="mt-3"><a href="{% url 'core:faq' %}">Ver FAQ completo →</a></p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="plan-block">
+      <div style="position:relative;z-index:1;">
+        <h2 class="mb-1">Comece a fechar freelas</h2>
+        <p class="mb-0 opacity-75">Acesso completo à plataforma · R$ {{ price|floatformat:2 }}/mês</p>
+        <p class="plan-price">R$ {{ price|floatformat:2 }}<small>/mês</small></p>
+      </div>
+      <a class="btn btn-accent" href="{% url 'accounts:register' %}" style="background:#fff;color:#071512;position:relative;z-index:1;">Criar minha conta</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block extra_js %}
+<script>
+(function () {
+  document.querySelectorAll('[data-count]').forEach(function (el) {
+    const target = parseInt(el.getAttribute('data-count') || '0', 10);
+    let current = 0;
+    const step = Math.max(1, Math.ceil(target / 40) || 1);
+    const tick = () => {
+      current = Math.min(target, current + step);
+      el.textContent = current;
+      if (current < target) requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { tick(); io.disconnect(); }
+    }, { threshold: 0.4 });
+    io.observe(el);
+  });
+})();
+</script>
+{% endblock %}

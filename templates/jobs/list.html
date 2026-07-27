@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}Projetos e freelas — FreelaPro{% endblock %}
+{% block body %}
+<div class="container section section-jobs">
+  <div class="jobs-header">
+    <div>
+      <h1 class="section-title mb-1">Freelas em Belo Horizonte</h1>
+      <p class="section-sub mb-0">Serviços com diária · candidate-se no WhatsApp.</p>
+    </div>
+    {% if user.is_authenticated and user.is_contratante %}
+      <a class="btn btn-accent" href="{% url 'jobs:create' %}">Publicar serviço</a>
+    {% endif %}
+  </div>
+
+  <form method="get" class="jobs-filters panel-card">
+    <div class="row g-2 align-items-end">
+      <div class="col-12 col-md-6">{{ form.q|as_crispy_field }}</div>
+      <div class="col-6 col-md-3">{{ form.category|as_crispy_field }}</div>
+      <div class="col-6 col-md-3"><button class="btn btn-accent w-100">Buscar</button></div>
+    </div>
+  </form>
+
+  <div class="jobs-feed">
+    {% for job in jobs %}
+    <article class="job-card reveal" style="animation-delay: {{ forloop.counter0 }}0ms">
+      <div class="job-card-body">
+        <div class="job-card-meta">
+          <span class="badge-mod">{{ job.get_modality_display }}</span>
+          <span>{{ job.category.name }}</span>
+          <span>BH</span>
+        </div>
+        <h2 class="job-card-title"><a href="{{ job.get_absolute_url }}">{{ job.title }}</a></h2>
+        <p class="job-card-desc">{{ job.description|truncatewords:36 }}</p>
+        <div class="job-card-foot">
+          <strong>{{ job.salary_display }}</strong>
+          <span class="text-muted small">{{ job.created_at|date:"d/m/Y" }}</span>
+        </div>
+      </div>
+      <div class="job-card-action">
+        <a class="btn btn-accent btn-candidatar" href="{{ job.get_absolute_url }}">
+          Candidatar
+        </a>
+      </div>
+    </article>
+    {% empty %}
+    <div class="panel-card text-center py-5">
+      <p class="mb-2">Nenhum projeto aberto no momento.</p>
+      {% if user.is_authenticated and user.is_contratante %}
+        <a class="btn btn-accent" href="{% url 'jobs:create' %}">Publicar o primeiro</a>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.querySelectorAll('.reveal').forEach(function(el, i){
+  el.style.opacity = '0';
+  setTimeout(function(){ el.style.transition='opacity .4s ease, transform .4s ease'; el.style.opacity='1'; }, 40 + i*40);
+});
+</script>
+{% endblock %}

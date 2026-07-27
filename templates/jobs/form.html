@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+{% block title %}{{ title }} — FreelaPro{% endblock %}
+{% block body %}
+{% include "dashboard/_shell_start.html" %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">{{ title }}</h1>
+    <p class="text-muted mb-0 small">Belo Horizonte · valor em diária do freelancer</p>
+  </div>
+  {% if job %}
+  <form method="post" action="{% url 'jobs:delete' job.pk %}" onsubmit="return confirm('Apagar este serviço?');">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-outline-danger btn-sm">Apagar serviço</button>
+  </form>
+  {% endif %}
+</div>
+<div class="panel-card">
+  <form method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <div class="d-flex flex-wrap gap-2 mt-2">
+      <button class="btn btn-accent">Salvar</button>
+      <a class="btn btn-ghost" href="{% url 'dashboard:home' %}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% include "dashboard/_shell_end.html" %}
+{% endblock %}

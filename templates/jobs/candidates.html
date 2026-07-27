@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Propostas — {{ job.title }}{% endblock %}
+{% block body %}
+{% include "dashboard/_shell_start.html" %}
+<h1 class="h3 mb-1">Propostas recebidas</h1>
+<p class="text-muted">{{ job.title }}</p>
+{% for a in applications %}
+<div class="panel-card">
+  <div class="d-flex justify-content-between flex-wrap gap-2">
+    <div>
+      <strong>{{ a.freelancer.get_full_name|default:a.freelancer.email }}</strong>
+      <div class="small text-muted">{{ a.freelancer.city }}/{{ a.freelancer.state }} · {{ a.get_status_display }}</div>
+      {% if a.cover_letter %}<p class="mt-2 mb-0">{{ a.cover_letter }}</p>{% endif %}
+      {% if a.freelancer.freelancer_profile.skills %}
+        <p class="small mt-2 mb-0"><strong>Skills:</strong> {{ a.freelancer.freelancer_profile.skills }}</p>
+      {% endif %}
+    </div>
+    <form method="post" action="{% url 'chat:start' a.freelancer.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="job_id" value="{{ job.pk }}">
+      <button class="btn btn-accent btn-sm">Abrir chat</button>
+    </form>
+  </div>
+</div>
+{% empty %}
+<p class="text-muted">Nenhuma proposta ainda.</p>
+{% endfor %}
+{% include "dashboard/_shell_end.html" %}
+{% endblock %}

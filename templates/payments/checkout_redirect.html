@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Assinar FreelaPro{% endblock %}
+{% block body %}
+<div class="container section" style="max-width:560px;">
+  <div class="panel-card text-center">
+    <h1 class="h3">Assinatura mensal</h1>
+    <p class="plan-price my-3">R$ {{ price|floatformat:2 }}<small>/mês</small></p>
+    <p>Você será redirecionado ao Mercado Pago para ativar a cobrança recorrente.</p>
+    <div class="alert alert-warning text-start">
+      <strong>Importante:</strong> no Mercado Pago, pague com o <strong>mesmo e-mail</strong> da sua conta FreelaPro:
+      <br><code>{{ user_email }}</code>
+      <br>Assim liberamos o acesso automaticamente após a confirmação.
+    </div>
+    <a class="btn btn-accent btn-lg" id="go-mp" href="{{ init_point }}" rel="noopener">
+      Ir para o Mercado Pago
+    </a>
+    <p class="small text-muted mt-3 mb-0">Após pagar, volte aqui — a conta é liberada pelo webhook.</p>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+  // Redireciona automaticamente após 2,5s
+  setTimeout(function () {
+    window.location.href = "{{ init_point|escapejs }}";
+  }, 2500);
+</script>
+{% endblock %}

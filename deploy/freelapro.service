@@ -1,0 +1,18 @@
+[Unit]
+Description=FreelaPro Gunicorn
+After=network.target
+
+[Service]
+User=freelapro
+Group=freelapro
+WorkingDirectory=/var/www/freelapro
+Environment="PATH=/var/www/freelapro/venv/bin"
+ExecStart=/var/www/freelapro/venv/bin/gunicorn \
+    --workers 3 \
+    --bind 127.0.0.1:8000 \
+    config.wsgi:application
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

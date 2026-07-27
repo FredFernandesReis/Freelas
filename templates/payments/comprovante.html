@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Comprovante enviado — FreelaPro{% endblock %}
+{% block body %}
+<div class="container section" style="max-width:520px;">
+  <div class="panel-card text-center" style="border-radius:24px;padding:2.5rem 1.75rem;">
+    <div style="font-size:3rem;color:var(--accent-dark);">✓</div>
+    <h1 class="h3 mt-2">Aguardando liberação</h1>
+    <p class="text-muted">
+      Assim que recebermos e confirmarmos o comprovante do PIX de
+      <strong>R$ {{ price|floatformat:2 }}</strong>, sua conta será ativada.
+    </p>
+    {% if whatsapp_link %}
+    <a class="btn btn-accent" href="{{ whatsapp_link }}" target="_blank" rel="noopener">
+      Abrir WhatsApp de novo
+    </a>
+    {% endif %}
+    <p class="small text-muted mt-3 mb-0">
+      Você pode fechar esta página. Quando liberarmos, entre com seu e-mail e senha.
+    </p>
+    <a class="d-inline-block mt-3" href="{% url 'accounts:login' %}">Ir para o login</a>
+  </div>
+</div>
+{% endblock %}

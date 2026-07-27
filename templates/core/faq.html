@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}FAQ — FreelaPro{% endblock %}
+{% block body %}
+<div class="container section" style="max-width:720px;">
+  <h1 class="section-title">Perguntas frequentes</h1>
+  <p class="section-sub">Tudo sobre o marketplace de serviços freelancer.</p>
+
+  <details class="faq-item" open>
+    <summary>O FreelaPro é um site de emprego?</summary>
+    <p>Não. É um marketplace de <strong>serviços freelancer</strong>: projetos pontuais, demandas e freelas — não vagas CLT.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Qual o valor da assinatura?</summary>
+    <p>R$ 7,99 por mês, plano único para freelancers e contratantes.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Como funciona o pagamento?</summary>
+    <p>Somente PIX. Após pagar, envie o comprovante no WhatsApp para liberarmos sua conta.</p>
+  </details>
+  <details class="faq-item">
+    <summary>O que acontece se a assinatura expirar?</summary>
+    <p>O acesso ao sistema fica bloqueado até você renovar com um novo PIX.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Como o contratante encontra um freelancer?</summary>
+    <p>Publica o projeto/serviço, recebe propostas e conversa no chat integrado.</p>
+  </details>
+  <details class="faq-item">
+    <summary>Meus dados estão protegidos?</summary>
+    <p>Sim. CSRF, XSS, proteção contra força bruta, confirmação de e-mail e política LGPD.</p>
+  </details>
+</div>
+{% endblock %}

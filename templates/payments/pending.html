@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Pagamento pendente{% endblock %}
+{% block body %}
+<div class="container section text-center">
+  <h1>Pagamento pendente</h1>
+  <p>Assim que o Mercado Pago confirmar, sua conta será liberada automaticamente.</p>
+  <a href="{% url 'dashboard:home' %}">Voltar</a>
+</div>
+{% endblock %}

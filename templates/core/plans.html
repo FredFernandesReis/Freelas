@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Planos — FreelaPro{% endblock %}
+{% block body %}
+<div class="container section">
+  <h1 class="section-title">Planos</h1>
+  <p class="section-sub">Um plano simples para publicar e fechar freelas.</p>
+  <div class="plan-block" style="max-width:680px;">
+    <div style="position:relative;z-index:1;">
+      <h2 class="mb-1">FreelaPro Mensal</h2>
+      <ul class="mt-3 mb-0">
+        <li>Publicar projetos e demandas de serviço</li>
+        <li>Candidatar-se a freelas</li>
+        <li>Chat em tempo real</li>
+        <li>Perfil com portfólio e habilidades</li>
+      </ul>
+      <p class="plan-price mt-3">R$ {{ price|floatformat:2 }}<small>/mês</small></p>
+    </div>
+    <a class="btn btn-accent" href="{% url 'accounts:register' %}" style="background:#fff;color:#071512;position:relative;z-index:1;">Assinar com PIX</a>
+  </div>
+</div>
+{% endblock %}

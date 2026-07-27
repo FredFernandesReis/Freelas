@@ -1,0 +1,22 @@
+from django.conf import settings
+from django.conf.urls.static import static
+from django.contrib import admin
+from django.urls import include, path
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("", include("core.urls")),
+    path("conta/", include("accounts.urls")),
+    path("vagas/", include("jobs.urls")),
+    path("chat/", include("chat.urls")),
+    path("notificacoes/", include("notifications.urls")),
+    path("pagamentos/", include("payments.urls")),
+    path("painel/", include("dashboard.urls")),
+]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+admin.site.site_header = "FreelaPro — Administração"
+admin.site.site_title = "FreelaPro Admin"
+admin.site.index_title = "Painel Administrativo"

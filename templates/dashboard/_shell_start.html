@@ -1,0 +1,16 @@
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="mb-3 px-2 fw-bold" style="font-family:var(--font-display);">Painel</div>
+    <a href="{% url 'dashboard:home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Início</a>
+    <a href="{% url 'accounts:profile' %}">Meu perfil</a>
+    {% if user.is_freelancer %}
+      <a href="{% url 'jobs:list' %}">Buscar freelas</a>
+    {% else %}
+      <a href="{% url 'jobs:create' %}">Publicar serviço</a>
+    {% endif %}    <a href="{% url 'chat:inbox' %}">Chat</a>
+    <a href="{% url 'notifications:list' %}">Notificações</a>
+    {% if user.is_staff %}
+      <a href="{% url 'dashboard:admin_stats' %}">Estatísticas</a>
+      <a href="/admin/">Admin</a>
+    {% endif %}  </aside>
+  <div class="main-panel">

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Checkout (dev){% endblock %}
+{% block body %}
+<div class="container section" style="max-width:560px;">
+  <div class="panel-card">
+    <h1 class="h3">Modo desenvolvimento</h1>
+    <p>Mercado Pago não configurado. Simule o pagamento aprovado:</p>
+    <p><strong>R$ {{ payment.amount }}</strong></p>
+    <a class="btn btn-accent" href="{{ init_point }}">Simular pagamento aprovado</a>
+  </div>
+</div>
+{% endblock %}

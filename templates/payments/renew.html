@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Assinatura necessária{% endblock %}
+{% block body %}
+<div class="container section" style="max-width:560px;">
+  <div class="alert-renew">
+    <h1 class="h3">Assinatura inativa</h1>
+    <p>Sem assinatura ativa você não pode acessar o sistema. Renove por R$ {{ price|floatformat:2 }}/mês.</p>
+    <a class="btn btn-accent" href="{% url 'payments:checkout' %}">Renovar assinatura</a>
+    {% if subscription_link %}
+    <p class="small mt-3 mb-0">Ou abra direto o Mercado Pago:<br>
+      <a href="{{ subscription_link }}" target="_blank" rel="noopener">{{ subscription_link }}</a>
+    </p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

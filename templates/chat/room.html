@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Chat com {{ other.first_name }}{% endblock %}
+{% block body %}
+{% include "dashboard/_shell_start.html" %}
+<div class="chat-layout">
+  <div class="chat-list">
+    <a href="{% url 'chat:inbox' %}">← Voltar</a>
+  </div>
+  <div class="chat-messages" id="chat-app"
+       data-conversation="{{ conversation.pk }}"
+       data-user="{{ user.pk }}"
+       data-upload="{% url 'chat:upload' conversation.pk %}">
+    <div class="px-3 py-2 border-bottom">
+      <strong>
+        <span class="presence-dot {% if is_online %}on{% else %}off{% endif %}"></span>
+        {{ other.first_name|default:other.email }}
+      </strong>
+      <span class="small text-muted">{% if is_online %}Online{% else %}Offline{% endif %}</span>
+    </div>
+    <div class="msgs" id="msgs">
+      {% for m in messages %}
+        <div class="bubble {% if m.sender_id == user.id %}me{% else %}them{% endif %}">
+          {% if m.msg_type == 'image' and m.attachment %}
+            <img src="{{ m.attachment.url }}" alt="" style="max-width:220px;border-radius:8px;">
+          {% elif m.msg_type == 'pdf' and m.attachment %}
+            <a href="{{ m.attachment.url }}" target="_blank" {% if m.sender_id == user.id %}style="color:#fff"{% endif %}>📄 {{ m.content }}</a>
+          {% else %}
+            {{ m.content }}
+          {% endif %}
+          <div class="small opacity-75">{{ m.created_at|date:"d/m H:i" }}{% if m.is_read and m.sender_id == user.id %} · Visualizado{% endif %}</div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="typing-indicator" id="typing"></div>
+    <form class="chat-compose" id="compose" enctype="multipart/form-data">
+      {% csrf_token %}
+      <input type="file" id="file" accept="image/*,.pdf" class="d-none">
+      <button type="button" class="btn btn-soft" id="btn-file" title="Anexo">📎</button>
+      <input type="text" class="form-control" id="input" placeholder="Mensagem..." autocomplete="off">
+      <button class="btn btn-accent" type="submit">Enviar</button>
+    </form>
+  </div>
+</div>
+{% include "dashboard/_shell_end.html" %}
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/chat.js' %}"></script>
+{% endblock %}

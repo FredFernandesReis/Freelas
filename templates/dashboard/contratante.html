@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Meus serviços{% endblock %}
+{% block body %}
+{% include "dashboard/_shell_start.html" %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+  <div>
+    <h1 class="h3 mb-0">Olá, {{ user.first_name }}</h1>
+    <p class="text-muted small mb-0">Seus freelas em Belo Horizonte</p>
+  </div>
+  <a class="btn btn-accent" href="{% url 'jobs:create' %}">Publicar serviço</a>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-4"><div class="panel-card"><div class="text-muted">Serviços</div><div class="display h2 mb-0">{{ total_jobs }}</div></div></div>
+  <div class="col-4"><div class="panel-card"><div class="text-muted">Abertos</div><div class="display h2 mb-0">{{ open_count }}</div></div></div>
+  <div class="col-4"><div class="panel-card"><div class="text-muted">Interessados</div><div class="display h2 mb-0">{{ total_apps }}</div></div></div>
+</div>
+<div class="panel-card">
+  <h2 class="h5">Meus serviços</h2>
+  {% for job in jobs %}
+    <div class="job-row">
+      <div>
+        <a href="{{ job.get_absolute_url }}"><strong>{{ job.title }}</strong></a>
+        <div class="small text-muted">{{ job.salary_display }} · {{ job.get_status_display }}</div>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-soft btn-sm" href="{% url 'jobs:edit' job.pk %}">Editar</a>
+        {% if job.status == 'aberta' %}
+        <form method="post" action="{% url 'jobs:close' job.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-secondary">Encerrar</button></form>
+        {% endif %}
+        <form method="post" action="{% url 'jobs:delete' job.pk %}" onsubmit="return confirm('Apagar este serviço?');">
+          {% csrf_token %}
+          <button class="btn btn-sm btn-outline-danger">Apagar</button>
+        </form>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-muted mb-0">Nenhum serviço ainda. <a href="{% url 'jobs:create' %}">Publicar agora</a></p>
+  {% endfor %}
+</div>
+{% include "dashboard/_shell_end.html" %}
+{% endblock %}

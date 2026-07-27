@@ -1,0 +1,17 @@
+Django==5.1.7
+djangorestframework==3.17.1
+channels==4.3.2
+channels-redis==4.3.0
+django-crispy-forms==2.5
+crispy-bootstrap5==2026.3
+Pillow==12.3.0
+python-dotenv==1.2.2
+mercadopago==3.3.1
+psycopg2-binary==2.9.12
+redis==8.0.1
+django-axes==8.3.1
+django-ratelimit==4.1.0
+gunicorn==26.0.0
+whitenoise==6.12.0
+asgiref==3.12.1
+daphne==4.1.2

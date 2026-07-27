@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+{% block title %}Pagar com PIX — FreelaPro{% endblock %}
+{% block extra_css %}
+<style>
+  .pix-page {
+    min-height: calc(100vh - 72px);
+    display: grid;
+    place-items: center;
+    padding: 2.5rem 1rem 3.5rem;
+  }
+  .pix-shell {
+    width: min(520px, 100%);
+    animation: rise-in .65s ease-out both;
+  }
+  .pix-card {
+    background: rgba(255,255,255,.96);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: 2rem 1.6rem 1.75rem;
+    box-shadow: var(--shadow);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .pix-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-bright), var(--accent-dark));
+  }
+  .pix-mark {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 1rem;
+    border-radius: 22px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg, #071512, #0f9f8f);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    box-shadow: 0 12px 30px var(--accent-glow);
+    animation: float-y 3.5s ease-in-out infinite alternate;
+  }
+  .pix-only {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    background: #ecfdf5;
+    color: #047857;
+    font-weight: 800;
+    letter-spacing: .12em;
+    font-size: .78rem;
+    padding: .4rem .9rem;
+    border-radius: 999px;
+    margin-bottom: .85rem;
+  }
+  .pix-card h1 {
+    font-size: clamp(1.7rem, 4vw, 2.2rem);
+    margin: 0 0 .35rem;
+  }
+  .pix-price {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    margin: .2rem 0 1.2rem;
+    letter-spacing: -.04em;
+  }
+  .pix-price small {
+    font-size: 1rem;
+    font-family: var(--font-body);
+    opacity: .6;
+  }
+  .pix-box {
+    background: linear-gradient(160deg, #071512, #0b4a43);
+    color: #fff;
+    border-radius: 20px;
+    padding: 1.25rem 1.1rem;
+    text-align: left;
+    margin-bottom: .85rem;
+  }
+  .pix-box .label {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    opacity: .65;
+    margin-bottom: .2rem;
+  }
+  .pix-key {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    word-break: break-all;
+  }
+  .pix-owner { font-size: 1.05rem; margin-top: .15rem; }
+  .pix-actions { display: grid; gap: .65rem; margin-top: .25rem; }
+  .btn-wa {
+    background: #25D366;
+    border: none;
+    color: #fff !important;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: .9rem 1.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    transition: transform .2s, filter .2s, box-shadow .2s;
+    box-shadow: 0 10px 24px rgba(37, 211, 102, .28);
+  }
+  .btn-wa:hover {
+    filter: brightness(1.05);
+    transform: translateY(-2px);
+    color: #fff !important;
+  }
+  .pix-steps {
+    list-style: none;
+    padding: 0;
+    margin: 1.4rem 0 0;
+    text-align: left;
+  }
+  .pix-steps li {
+    display: flex;
+    gap: .85rem;
+    align-items: flex-start;
+    padding: .7rem 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-soft);
+  }
+  .pix-steps li:last-child { border-bottom: 0; }
+  .pix-steps .n {
+    flex: 0 0 1.8rem;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: var(--accent-glow);
+    color: var(--accent-dark);
+    font-weight: 800;
+    font-size: .85rem;
+    display: grid;
+    place-items: center;
+  }
+  .copied {
+    background: var(--ok) !important;
+    border-color: var(--ok) !important;
+  }
+</style>
+{% endblock %}
+{% block body %}
+<section class="pix-page">
+  <div class="pix-shell">
+    <div class="pix-card">
+      <div class="pix-mark">PIX</div>
+      <div class="pix-only"><i class="bi bi-lightning-charge-fill"></i> SOMENTE PIX</div>
+      <h1>Assinatura FreelaPro</h1>
+      <p class="text-muted mb-0">Pagamento mensal · liberação após comprovante</p>
+      <p class="pix-price">R$ {{ price|floatformat:2 }}<small>/mês</small></p>
+
+      <div class="pix-box">
+        <div class="label">Chave PIX · {{ pix_key_type }}</div>
+        <div class="pix-key" id="pix-key">{{ pix_key }}</div>
+        <div class="label mt-3">Titular</div>
+        <div class="pix-owner">{{ pix_owner }}</div>
+      </div>
+
+      <div class="pix-actions">
+        <button type="button" class="btn btn-accent" id="btn-copy">
+          <i class="bi bi-clipboard"></i> Copiar chave PIX
+        </button>
+        {% if whatsapp_link %}
+        <a class="btn-wa" href="{{ whatsapp_link }}" target="_blank" rel="noopener">
+          <i class="bi bi-whatsapp"></i> Enviar comprovante no WhatsApp
+        </a>
+        {% endif %}
+        <form method="post" action="{% url 'payments:comprovante' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-ghost w-100">Já enviei o comprovante</button>
+        </form>
+      </div>
+
+      <ol class="pix-steps">
+        <li><span class="n">1</span><span>Copie a chave e pague <strong>R$ {{ price|floatformat:2 }}</strong> no app do seu banco.</span></li>
+        <li><span class="n">2</span><span>Salve o comprovante (print ou PDF).</span></li>
+        <li><span class="n">3</span><span>Envie no WhatsApp — liberamos sua conta assim que confirmarmos.</span></li>
+      </ol>
+
+      <p class="small text-muted mt-3 mb-0">
+        Conta vinculada: <strong>{{ user_email }}</strong>
+      </p>
+    </div>
+  </div>
+</section>
+<div class="toast-copy" id="toast-copy">Chave PIX copiada!</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+(function () {
+  const btn = document.getElementById('btn-copy');
+  const key = document.getElementById('pix-key');
+  const toast = document.getElementById('toast-copy');
+  if (!btn || !key) return;
+  btn.addEventListener('click', async function () {
+    const text = key.textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    btn.classList.add('copied');
+    btn.innerHTML = '<i class="bi bi-check2"></i> Copiado!';
+    toast.classList.add('show');
+    setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.innerHTML = '<i class="bi bi-clipboard"></i> Copiar chave PIX';
+      toast.classList.remove('show');
+    }, 2200);
+  });
+})();
+</script>
+{% endblock %}

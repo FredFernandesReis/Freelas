@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Estatísticas Admin{% endblock %}
+{% block body %}
+{% include "dashboard/_shell_start.html" %}
+<h1 class="h3 mb-3">Painel administrativo</h1>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="panel-card"><div class="text-muted">Usuários ativos</div><div class="h3">{{ users_active }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="panel-card"><div class="text-muted">Assinaturas</div><div class="h3">{{ subs_active }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="panel-card"><div class="text-muted">Receita mês</div><div class="h3">R$ {{ revenue_month|floatformat:2 }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="panel-card"><div class="text-muted">Receita ano</div><div class="h3">R$ {{ revenue_year|floatformat:2 }}</div></div></div>
+</div>
+
+<div class="panel-card mb-3">
+  <h2 class="h5 mb-1">✅ Liberar pagamento (PIX confirmado)</h2>
+  <p class="text-muted small">Quando receber o comprovante no WhatsApp, libere a conta aqui.</p>
+
+  {% if pending_payments %}
+  <h3 class="h6 mt-3">Pagamentos pendentes</h3>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle">
+      <thead><tr><th>Nome</th><th>E-mail</th><th>Valor</th><th>Quando</th><th></th></tr></thead>
+      <tbody>
+        {% for p in pending_payments %}
+        <tr>
+          <td>{{ p.user.first_name }}</td>
+          <td>{{ p.user.email }}</td>
+          <td>R$ {{ p.amount }}</td>
+          <td>{{ p.created_at|date:"d/m H:i" }}</td>
+          <td class="text-end">
+            <form method="post" action="{% url 'dashboard:approve_payment' p.user_id %}">
+              {% csrf_token %}
+              <button class="btn btn-accent btn-sm">Pagamento concluído</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  <h3 class="h6 mt-3">Usuários sem assinatura ativa</h3>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle">
+      <thead><tr><th>Nome</th><th>E-mail</th><th>Tipo</th><th>Cadastro</th><th></th></tr></thead>
+      <tbody>
+        {% for u in pending_users %}
+        <tr>
+          <td>{{ u.first_name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.get_role_display }}</td>
+          <td>{{ u.date_joined|date:"d/m/Y" }}</td>
+          <td class="text-end">
+            <form method="post" action="{% url 'dashboard:approve_payment' u.id %}">
+              {% csrf_token %}
+              <button class="btn btn-accent btn-sm">Pagamento concluído</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-muted">Ninguém pendente.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="panel-card">
+      <h2 class="h5">Resumo</h2>
+      <ul class="mb-0">
+        <li>Freelancers: {{ freelancers }}</li>
+        <li>Contratantes: {{ contratantes }}</li>
+        <li>Projetos abertos: {{ jobs_open }} / {{ jobs_total }}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="panel-card">
+      <h2 class="h5">Receita mensal (ano)</h2>
+      <canvas id="revChart" height="160"></canvas>
+    </div>
+  </div>
+</div>
+
+<div class="panel-card mt-3">
+  <h2 class="h5">Pagamentos recentes</h2>
+  <div class="table-responsive">
+    <table class="table table-sm">
+      <thead><tr><th>Usuário</th><th>Valor</th><th>Status</th><th>Data</th></tr></thead>
+      <tbody>
+        {% for p in payments_recent %}
+        <tr>
+          <td>{{ p.user.email }}</td>
+          <td>R$ {{ p.amount }}</td>
+          <td>{{ p.get_status_display }}</td>
+          <td>{{ p.created_at|date:"d/m/Y H:i" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% include "dashboard/_shell_end.html" %}
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const monthly = {{ monthly_json|safe }};
+const labels = monthly.map(m => m.month || '');
+const data = monthly.map(m => parseFloat(m.total));
+new Chart(document.getElementById('revChart'), {
+  type: 'bar',
+  data: { labels, datasets: [{ label: 'Receita', data, backgroundColor: '#0f9f8f' }] },
+  options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+</script>
+{% endblock %}

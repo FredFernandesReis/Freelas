@@ -1,0 +1,6 @@
+Olá {{ user.first_name }},
+
+Confirme seu e-mail no FreelaPro clicando no link:
+{{ link }}
+
+Se você não criou esta conta, ignore este e-mail.

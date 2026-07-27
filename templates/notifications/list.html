@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Notificações{% endblock %}
+{% block body %}
+{% include "dashboard/_shell_start.html" %}
+<div class="d-flex justify-content-between mb-3">
+  <h1 class="h3 mb-0">Notificações</h1>
+  <form method="post" action="{% url 'notifications:mark_all' %}">{% csrf_token %}<button class="btn btn-soft btn-sm">Marcar todas como lidas</button></form>
+</div>
+{% for n in notifications %}
+<div class="panel-card {% if not n.is_read %}border-start border-3 border-success{% endif %}">
+  <div class="d-flex justify-content-between gap-2">
+    <div>
+      <strong>{{ n.title }}</strong>
+      <div>{{ n.message }}</div>
+      <div class="small text-muted">{{ n.created_at|date:"d/m/Y H:i" }} · {{ n.get_ntype_display }}</div>
+    </div>
+    {% if not n.is_read %}
+    <form method="post" action="{% url 'notifications:mark_read' n.pk %}">{% csrf_token %}<button class="btn btn-soft btn-sm">Ler</button></form>
+    {% endif %}
+  </div>
+</div>
+{% empty %}
+<p class="text-muted">Nenhuma notificação.</p>
+{% endfor %}
+{% include "dashboard/_shell_end.html" %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Minhas propostas{% endblock %}
+{% block body %}
+{% include "dashboard/_shell_start.html" %}
+<h1 class="h3 mb-3">Histórico de propostas</h1>
+<div class="panel-card">
+  {% for a in applications %}
+  <div class="job-row">
+    <div>
+      <a href="{{ a.job.get_absolute_url }}"><strong>{{ a.job.title }}</strong></a>
+      <div class="small text-muted">{{ a.get_status_display }} · {{ a.created_at|date:"d/m/Y H:i" }}</div>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-muted mb-0">Nenhuma proposta enviada.</p>
+  {% endfor %}
+</div>
+{% include "dashboard/_shell_end.html" %}
+{% endblock %}
